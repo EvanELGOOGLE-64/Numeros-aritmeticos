@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3a8a"><link rel="manifest" href="manifest.webmanifest"><title>Mega Suite Matemática</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f3f6fb}*{box-sizing:border-box}
+body{margin:0}.wrap{max-width:1050px;margin:auto;padding:22px}.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:28px;border-radius:20px}
+h1{margin:0 0 8px}.hero p{margin:0;opacity:.9}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+button,.tool{border:0;border-radius:12px;padding:14px;background:white;color:#172033;box-shadow:0 2px 10px #182b4b12;cursor:pointer;font:inherit;text-align:left}
+.tool:hover,button:hover{outline:2px solid #93c5fd}.tool b{display:block;color:#1d4ed8;margin-bottom:4px}
+.panel{background:white;border-radius:16px;padding:20px;box-shadow:0 3px 16px #182b4b12}
+label{display:block;font-weight:600;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+.action{background:#1d4ed8;color:white;text-align:center;margin-top:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ff;padding:14px;border-radius:10px;margin-top:14px;min-height:45px}
+small{color:#64748b}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.back{padding:8px 12px;background:#e2e8f0}
+</style>
+</head><body><main class="wrap">
+<header class="hero"><h1>🧮 Mega Suite Matemática</h1><p>Explora números, sucesiones, primos y juegos matemáticos.</p></header>
+<section id="home"><div class="tools" id="tools"></div><small>Versión multiplataforma • Las operaciones se realizan en tu dispositivo.</small></section>
+<section id="work" hidden><div class="top"><h2 id="title"></h2><button class="back" onclick="home()">← Volver</button></div><div class="panel"><div id="fields"></div><button class="action" onclick="run()">Calcular</button><div class="result" id="result">Aquí aparecerán los resultados.</div></div></section>
+</main>
+<script>
+const items=[
+["Número feliz","Determina si la suma repetida de cuadrados de sus dígitos llega a 1."],
+["Número narcisista","Comprueba si la suma de sus dígitos elevados a su cantidad de cifras es igual al número."],
+["Perfecto / abundante / deficiente","Clasifica un entero según la suma de sus divisores propios."],
+["Serie de Fibonacci","Genera los primeros términos de Fibonacci."],
+["Triángulo de Pascal","Construye las filas iniciales del triángulo."],
+["Criba de Eratóstenes","Encuentra los números primos hasta un límite."],
+["Conversor de bases","Convierte un decimal a binario y hexadecimal."],
+["Cuadrado mágico impar","Genera un cuadrado mágico de orden impar."],
+["Ordenamiento burbuja","Crea y ordena un arreglo aleatorio."],
+["Adivina el número","Juego: encuentra el número secreto entre 1 y 100."]
+];
+let selected=-1,secret=Math.floor(Math.random()*100)+1,tries=7;
+const $=id=>document.getElementById(id);
+items.forEach((it,i)=>{let b=document.createElement("button");b.className="tool";b.innerHTML=`<b>${i+1}. ${it[0]}</b><small>${it[1]}</small>`;b.onclick=()=>openTool(i);$("tools").appendChild(b)});
+function home(){$("home").hidden=false;$("work").hidden=true}
+function openTool(i){selected=i;$("home").hidden=true;$("work").hidden=false;$("title").textContent=items[i][0];$("result").textContent="Aquí aparecerán los resultados.";let names=[["Número entero positivo"],["Número entero positivo"],["Número entero positivo"],["Cantidad de términos (máx. 500)"],["Cantidad de filas (máx. 20)"],["Límite (máx. 100000)"],["Número entero no negativo"],["Orden impar (3 a 15)"],["Cantidad de datos (2 a 100)"],["Tu intento (1 a 100)"]];$("fields").innerHTML=`<label>${names[i][0]}</label><input id="val" type="number" min="0" placeholder="Escribe un valor" ${i===9?'max="100"':''}>`;if(i===9){tries=7;secret=Math.floor(Math.random()*100)+1;$("result").textContent="Tienes 7 intentos. ¡Buena suerte!"}}
+function num(){let n=Number($("val").value);if(!$("val").value||!Number.isSafeInteger(n))throw Error("Ingresa un número entero válido.");return n}
+function positive(){let n=num();if(n<1)throw Error("Ingresa un entero mayor que cero.");return n}
+function run(){try{let n, out="";switch(selected){
+case 0:n=positive();{let x=n,seen=new Set();while(x!==1&&!seen.has(x)){seen.add(x);x=[...String(x)].reduce((s,d)=>s+Number(d)**2,0)}out=x===1?`${n} es un número feliz.`:`${n} es un número infeliz.`}break;
+case 1:n=positive();{let ds=String(n);out=ds.split("").reduce((s,d)=>s+Number(d)**ds.length,0)===n?`${n} es narcisista.`:`${n} no es narcisista.`}break;
+case 2:n=positive();{let s=0,div=[];for(let i=1;i<=Math.sqrt(n);i++)if(n%i===0){if(i<n){s+=i;div.push(i)}let j=n/i;if(j!==i&&j<n){s+=j;div.push(j)}}out=`${n} es ${s===n?"perfecto":s>n?"abundante":"deficiente"}.\nSuma de divisores propios: ${s}\nDivisores: ${div.sort((a,b)=>a-b).join(", ")}`}break;
+case 3:n=num();if(n<1||n>500)throw Error("Usa una cantidad entre 1 y 500.");{let a=0,b=1,r=[];for(let i=0;i<n;i++){r.push(a);[a,b]=[b,a+b]}out=r.join(", ")}break;
+case 4:n=num();if(n<1||n>20)throw Error("Usa de 1 a 20 filas.");{let rows=[];for(let i=0;i<n;i++){let row=[1];for(let j=1;j<i;j++)row.push(rows[i-1][j-1]+rows[i-1][j]);if(i>0)row.push(1);rows.push(row)}out=rows.map(r=>r.join("  ")).join("\n")}break;
+case 5:n=num();if(n<2||n>100000)throw Error("Usa un límite de 2 a 100000.");{let a=new Uint8Array(n+1);a.fill(1);a[0]=a[1]=0;for(let p=2;p*p<=n;p++)if(a[p])for(let j=p*p;j<=n;j+=p)a[j]=0;out=Array.from(a,(v,i)=>v?i:null).filter(v=>v!==null).join(", ")}break;
+case 6:n=num();if(n<0)throw Error("Usa un número no negativo.");out=`Decimal: ${n}\nBinario: ${n.toString(2)}\nHexadecimal: ${n.toString(16).toUpperCase()}`;break;
+case 7:n=num();if(n<3||n>15||n%2===0)throw Error("El orden debe ser impar, entre 3 y 15.");{let a=Array.from({length:n},()=>Array(n).fill(0)),r=0,c=Math.floor(n/2);for(let k=1;k<=n*n;k++){a[r][c]=k;let nr=(r-1+n)%n,nc=(c+1)%n;if(a[nr][nc])r=(r+1)%n;else{r=nr;c=nc}}out=a.map(row=>row.map(v=>String(v).padStart(3)).join(" ")).join("\n")+`\nConstante mágica: ${n*(n*n+1)/2}`}break;
+case 8:n=num();if(n<2||n>100)throw Error("Usa entre 2 y 100 datos.");{let a=Array.from({length:n},()=>Math.floor(Math.random()*100)+1),original=[...a],passes=0;for(let i=0;i<n-1;i++)for(let j=0;j<n-1-i;j++){passes++;if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]]}out=`Original: ${original.join(", ")}\nOrdenado: ${a.join(", ")}\nComparaciones: ${passes}`}break;
+case 9:n=num();if(n<1||n>100)throw Error("Elige un número entre 1 y 100.");if(n===secret){out=`¡Ganaste! Era ${secret}.`;secret=Math.floor(Math.random()*100)+1;tries=7;out+="\nSe inició una nueva partida."}else{tries--;out=`${n<secret?"Muy bajo.":"Muy alto."} Intentos restantes: ${tries}.`;if(tries===0){out+=`\nSe acabaron los intentos. El número era ${secret}. Nueva partida iniciada.`;secret=Math.floor(Math.random()*100)+1;tries=7}}break;
+} $("result").textContent=out}catch(e){$("result").textContent="Error: "+e.message}}
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script></body></html>
