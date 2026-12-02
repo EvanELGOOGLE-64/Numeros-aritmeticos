@@ -1,5 +1,5 @@
 {
-  "background_color": "#000000",
+  "background_color": "#0f172a",
   "dir": "ltr",
   "display": "standalone",
   "name": "Mega Suite Matemática",
@@ -7,13 +7,12 @@
   "scope": "/Numeros-aritmeticos/",
   "short_name": "Mega Suite Mat.",
   "start_url": "/Numeros-aritmeticos/",
-  "theme_color": "#350606",
+  "theme_color": "#1e3a8a",
   "id": "mega-suite-matematica",
-  "description": "Herramientas y juegos matemáticos",
-  "lang": "en",
+  "description": "30 herramientas y juegos matemáticos interactivos",
+  "lang": "es",
   "categories": [
     "books",
-    "books &amp; reference",
     "education",
     "entertainment",
     "games",

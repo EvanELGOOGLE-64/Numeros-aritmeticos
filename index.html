@@ -1,54 +1,525 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f3a8a"><link rel="manifest" href="manifest.webmanifest"><title>Mega Suite Matemática</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<title>🧮 Mega Suite Matemática (30 en 1) | EvanELGOOGLE-64</title>
+<meta name="description" content="Mega Suite Matemática: 30 herramientas, calculadoras, sucesiones, primos, geometría, cifrados y juegos matemáticos interactivos gratis.">
+<meta name="keywords" content="matemáticas, número feliz, kaprekar, fibonacci, triángulo de pascal, criba de eratóstenes, cuadrado mágico, juegos matemáticos, ecuaciones cuadráticas, EvanELGOOGLE-64">
+<meta name="author" content="EvanELGOOGLE-64">
+<meta name="robots" content="index, follow">
+<link rel="manifest" href="manifest%20(1).json">
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f3f6fb}*{box-sizing:border-box}
-body{margin:0}.wrap{max-width:1050px;margin:auto;padding:22px}.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:28px;border-radius:20px}
-h1{margin:0 0 8px}.hero p{margin:0;opacity:.9}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
-button,.tool{border:0;border-radius:12px;padding:14px;background:white;color:#172033;box-shadow:0 2px 10px #182b4b12;cursor:pointer;font:inherit;text-align:left}
-.tool:hover,button:hover{outline:2px solid #93c5fd}.tool b{display:block;color:#1d4ed8;margin-bottom:4px}
-.panel{background:white;border-radius:16px;padding:20px;box-shadow:0 3px 16px #182b4b12}
-label{display:block;font-weight:600;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
-.action{background:#1d4ed8;color:white;text-align:center;margin-top:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff6ff;padding:14px;border-radius:10px;margin-top:14px;min-height:45px}
-small{color:#64748b}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.back{padding:8px 12px;background:#e2e8f0}
+:root { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #172033; background: #f3f6fb; }
+* { box-sizing: border-box; }
+body { margin: 0; padding-bottom: 30px; }
+.wrap { max-width: 920px; margin: auto; padding: 14px; }
+.hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 22px 18px; border-radius: 18px; box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2); }
+h1 { margin: 0 0 6px; font-size: 1.55rem; }
+.hero p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+  .search-bar { margin: 16px 0 6px; }
+.search-bar input { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid #cbd5e1; background: white; font-size: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.search-bar input:focus { outline: none; border-color: #2563eb; }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 11px; margin: 14px 0; }
+button, .tool { border: 1px solid #e2e8f0; border-radius: 14px; padding: 15px; background: white; color: #172033; box-shadow: 0 2px 6px rgba(24, 43, 75, 0.05); cursor: pointer; font: inherit; text-align: left; transition: transform 0.1s, border-color 0.2s; }
+.tool:active, button:active { transform: scale(0.98); }
+.tool:hover { border-color: #3b82f6; }
+.tool b { display: block; color: #1d4ed8; margin-bottom: 4px; font-size: 1rem; }
+.tool small { color: #475569; font-size: 0.84rem; line-height: 1.35; display: block; }
+.panel { background: white; border-radius: 16px; padding: 18px; box-shadow: 0 4px 16px rgba(24, 43, 75, 0.08); border: 1px solid #e2e8f0; }
+label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.94rem; }
+input, select { width: 100%; padding: 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1.05rem; background: #f8fafc; }
+input:focus, select:focus { outline: none; border-color: #2563eb; background: white; }
+.action { width: 100%; background: #1d4ed8; color: white; text-align: center; font-weight: 600; margin-top: 14px; padding: 14px; border: none; }
+.action:hover { background: #1e40af; }
+.nim-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+.nim-btns button { background: #2563eb; color: white; text-align: center; font-weight: bold; padding: 12px 6px; }
+.result { white-space: pre-wrap; overflow-wrap: anywhere; background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 10px; margin-top: 16px; min-height: 48px; font-size: 0.94rem; line-height: 1.5; overflow-x: auto; }
+.footer-note { color: #64748b; display: block; text-align: center; margin-top: 18px; font-size: 0.85rem; }
+.top { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 14px; }
+.top h2 { margin: 0; font-size: 1.2rem; color: #1e3a8a; }
+.back { padding: 10px 14px; background: #e2e8f0; font-weight: 600; border: none; flex-shrink: 0; }
 </style>
-</head><body><main class="wrap">
-<header class="hero"><h1>🧮 Mega Suite Matemática</h1><p>Explora números, sucesiones, primos y juegos matemáticos.</p></header>
-<section id="home"><div class="tools" id="tools"></div><small>Versión multiplataforma • Las operaciones se realizan en tu dispositivo.</small></section>
-<section id="work" hidden><div class="top"><h2 id="title"></h2><button class="back" onclick="home()">← Volver</button></div><div class="panel"><div id="fields"></div><button class="action" onclick="run()">Calcular</button><div class="result" id="result">Aquí aparecerán los resultados.</div></div></section>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>🧮 Mega Suite Matemática</h1>
+    <p>30 herramientas, calculadoras, sucesiones, cifrados y juegos matemáticos en tu dispositivo.</p>
+  </header>
+
+  <section id="home">
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="🔎 Buscar entre las 30 herramientas (ej. primos, juego, área, romanos)..." oninput="filtrar()">
+    </div>
+    <div class="tools" id="tools"></div>
+    <small class="footer-note">Versión multiplataforma (30 en 1) • Creada por EvanELGOOGLE-64 • Ejecución 100% local.</small>
+  </section>
+
+  <section id="work" hidden>
+    <div class="top">
+      <h2 id="title"></h2>
+      <button class="back" onclick="home()">← Volver</button>
+    </div>
+    <div class="panel">
+      <div id="fields"></div>
+      <button class="action" id="btn-run" onclick="run()">Calcular</button>
+      <div class="result" id="result">Aquí aparecerán los resultados.</div>
+    </div>
+  </section>
 </main>
 <script>
-const items=[
-["Número feliz","Determina si la suma repetida de cuadrados de sus dígitos llega a 1."],
-["Número narcisista","Comprueba si la suma de sus dígitos elevados a su cantidad de cifras es igual al número."],
-["Perfecto / abundante / deficiente","Clasifica un entero según la suma de sus divisores propios."],
-["Serie de Fibonacci","Genera los primeros términos de Fibonacci."],
-["Triángulo de Pascal","Construye las filas iniciales del triángulo."],
-["Criba de Eratóstenes","Encuentra los números primos hasta un límite."],
-["Conversor de bases","Convierte un decimal a binario y hexadecimal."],
-["Cuadrado mágico impar","Genera un cuadrado mágico de orden impar."],
-["Ordenamiento burbuja","Crea y ordena un arreglo aleatorio."],
-["Adivina el número","Juego: encuentra el número secreto entre 1 y 100."]
-];
-let selected=-1,secret=Math.floor(Math.random()*100)+1,tries=7;
-const $=id=>document.getElementById(id);
-items.forEach((it,i)=>{let b=document.createElement("button");b.className="tool";b.innerHTML=`<b>${i+1}. ${it[0]}</b><small>${it[1]}</small>`;b.onclick=()=>openTool(i);$("tools").appendChild(b)});
-function home(){$("home").hidden=false;$("work").hidden=true}
-function openTool(i){selected=i;$("home").hidden=true;$("work").hidden=false;$("title").textContent=items[i][0];$("result").textContent="Aquí aparecerán los resultados.";let names=[["Número entero positivo"],["Número entero positivo"],["Número entero positivo"],["Cantidad de términos (máx. 500)"],["Cantidad de filas (máx. 20)"],["Límite (máx. 100000)"],["Número entero no negativo"],["Orden impar (3 a 15)"],["Cantidad de datos (2 a 100)"],["Tu intento (1 a 100)"]];$("fields").innerHTML=`<label>${names[i][0]}</label><input id="val" type="number" min="0" placeholder="Escribe un valor" ${i===9?'max="100"':''}>`;if(i===9){tries=7;secret=Math.floor(Math.random()*100)+1;$("result").textContent="Tienes 7 intentos. ¡Buena suerte!"}}
-function num(){let n=Number($("val").value);if(!$("val").value||!Number.isSafeInteger(n))throw Error("Ingresa un número entero válido.");return n}
-function positive(){let n=num();if(n<1)throw Error("Ingresa un entero mayor que cero.");return n}
-function run(){try{let n, out="";switch(selected){
-case 0:n=positive();{let x=n,seen=new Set();while(x!==1&&!seen.has(x)){seen.add(x);x=[...String(x)].reduce((s,d)=>s+Number(d)**2,0)}out=x===1?`${n} es un número feliz.`:`${n} es un número infeliz.`}break;
-case 1:n=positive();{let ds=String(n);out=ds.split("").reduce((s,d)=>s+Number(d)**ds.length,0)===n?`${n} es narcisista.`:`${n} no es narcisista.`}break;
-case 2:n=positive();{let s=0,div=[];for(let i=1;i<=Math.sqrt(n);i++)if(n%i===0){if(i<n){s+=i;div.push(i)}let j=n/i;if(j!==i&&j<n){s+=j;div.push(j)}}out=`${n} es ${s===n?"perfecto":s>n?"abundante":"deficiente"}.\nSuma de divisores propios: ${s}\nDivisores: ${div.sort((a,b)=>a-b).join(", ")}`}break;
-case 3:n=num();if(n<1||n>500)throw Error("Usa una cantidad entre 1 y 500.");{let a=0,b=1,r=[];for(let i=0;i<n;i++){r.push(a);[a,b]=[b,a+b]}out=r.join(", ")}break;
-case 4:n=num();if(n<1||n>20)throw Error("Usa de 1 a 20 filas.");{let rows=[];for(let i=0;i<n;i++){let row=[1];for(let j=1;j<i;j++)row.push(rows[i-1][j-1]+rows[i-1][j]);if(i>0)row.push(1);rows.push(row)}out=rows.map(r=>r.join("  ")).join("\n")}break;
-case 5:n=num();if(n<2||n>100000)throw Error("Usa un límite de 2 a 100000.");{let a=new Uint8Array(n+1);a.fill(1);a[0]=a[1]=0;for(let p=2;p*p<=n;p++)if(a[p])for(let j=p*p;j<=n;j+=p)a[j]=0;out=Array.from(a,(v,i)=>v?i:null).filter(v=>v!==null).join(", ")}break;
-case 6:n=num();if(n<0)throw Error("Usa un número no negativo.");out=`Decimal: ${n}\nBinario: ${n.toString(2)}\nHexadecimal: ${n.toString(16).toUpperCase()}`;break;
-case 7:n=num();if(n<3||n>15||n%2===0)throw Error("El orden debe ser impar, entre 3 y 15.");{let a=Array.from({length:n},()=>Array(n).fill(0)),r=0,c=Math.floor(n/2);for(let k=1;k<=n*n;k++){a[r][c]=k;let nr=(r-1+n)%n,nc=(c+1)%n;if(a[nr][nc])r=(r+1)%n;else{r=nr;c=nc}}out=a.map(row=>row.map(v=>String(v).padStart(3)).join(" ")).join("\n")+`\nConstante mágica: ${n*(n*n+1)/2}`}break;
-case 8:n=num();if(n<2||n>100)throw Error("Usa entre 2 y 100 datos.");{let a=Array.from({length:n},()=>Math.floor(Math.random()*100)+1),original=[...a],passes=0;for(let i=0;i<n-1;i++)for(let j=0;j<n-1-i;j++){passes++;if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]]}out=`Original: ${original.join(", ")}\nOrdenado: ${a.join(", ")}\nComparaciones: ${passes}`}break;
-case 9:n=num();if(n<1||n>100)throw Error("Elige un número entre 1 y 100.");if(n===secret){out=`¡Ganaste! Era ${secret}.`;secret=Math.floor(Math.random()*100)+1;tries=7;out+="\nSe inició una nueva partida."}else{tries--;out=`${n<secret?"Muy bajo.":"Muy alto."} Intentos restantes: ${tries}.`;if(tries===0){out+=`\nSe acabaron los intentos. El número era ${secret}. Nueva partida iniciada.`;secret=Math.floor(Math.random()*100)+1;tries=7}}break;
-} $("result").textContent=out}catch(e){$("result").textContent="Error: "+e.message}}
-</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script></body></html>
+const items = new Array(
+  new Array("Número feliz", "Determina si la suma repetida de cuadrados de sus dígitos llega a 1."),
+  new Array("Número narcisista", "Comprueba si la suma de sus dígitos elevados a su cantidad de cifras es igual al número."),
+  new Array("Perfecto / abundante / deficiente", "Clasifica un entero según la suma de sus divisores propios."),
+  new Array("Serie de Fibonacci", "Genera los primeros términos de Fibonacci."),
+  new Array("Triángulo de Pascal", "Construye las filas iniciales del triángulo."),
+  new Array("Criba de Eratóstenes", "Encuentra los números primos hasta un límite."),
+  new Array("Conversor de bases", "Convierte un decimal a binario, octal y hexadecimal."),
+  new Array("Cuadrado mágico impar", "Genera un cuadrado mágico de orden impar."),
+  new Array("Ordenamiento burbuja", "Crea y ordena un arreglo aleatorio paso a paso."),
+  new Array("Juego: Adivina el número", "Encuentra el número secreto entre 1 y 100 en 7 intentos."),
+  new Array("Conjetura de Collatz", "Calcula la secuencia 3n + 1 hasta llegar a 1."),
+  new Array("Factorización en Primos", "Descompone cualquier número entero en sus factores primos."),
+  new Array("Calculadora MCM y MCD", "Calcula el Mínimo Común Múltiplo y Máximo Común Divisor."),
+  new Array("Juego: Cálculo Mental", "Resuelve operaciones aritméticas aleatorias y suma puntos."),
+  new Array("Constante de Kaprekar (6174)", "Muestra los pasos para llegar al misterioso número 6174 con 4 dígitos."),
+  new Array("Números Amigos", "Verifica si dos números son amigos (la suma de divisores de uno da el otro)."),
+  new Array("Número Capicúa y Harshad", "Comprueba si se lee igual al revés y si es divisible entre la suma de sus dígitos."),
+  new Array("Sucesión de Padovan", "Genera la sucesión espiral donde P(n) = P(n-2) + P(n-3)."),
+  new Array("Números Triangulares y Floyd", "Genera números triangulares y construye el Triángulo de Floyd."),
+  new Array("Factorial y Combinaciones (nCr)", "Calcula n! y cuántas formas hay de elegir r elementos de n."),
+  new Array("Ecuación Cuadrática", "Resuelve ecuaciones de segundo grado (ax² + bx + c = 0)."),
+  new Array("Estadística Básica", "Calcula media, mediana, moda y rango de una lista de números."),
+  new Array("Torres de Hanói", "Calcula los movimientos mínimos y muestra los pasos para resolverlo."),
+  new Array("Juego: Completa la Serie", "Adivina el siguiente número lógico en la secuencia matemática."),
+  new Array("Juego: Nim vs la IA", "Quita 1, 2 o 3 piedras. ¡Quien tome la última piedra gana!"),
+  new Array("Teorema de Pitágoras", "Calcula la hipotenusa de un triángulo rectángulo a partir de sus catetos."),
+  new Array("Números Romanos", "Convierte cualquier número entero (1 a 3999) a numeración romana."),
+  new Array("Calculadora de Porcentajes", "Calcula el porcentaje de una cantidad, con descuento y con aumento."),
+  new Array("Cifrado César (Criptografía)", "Encripta mensajes secretos desplazando las letras del abecedario."),
+  new Array("Juego: Piedra, Papel o Tijera", "Juega contra la probabilidad matemática de la computadora.")
+);
+  let selected = -1;
+let secret = Math.floor(Math.random() * 100) + 1, tries = 7;
+let mathA = 0, mathB = 0, mathOp = "+", mathAns = 0, mathScore = 0;
+let seqAns = 0, seqStreak = 0;
+let nimStones = 15;
+let pptWins = 0, pptLosses = 0;
+
+const $ = id => document.getElementById(id);
+
+function renderMenu(filtro = "") {
+  $("tools").innerHTML = "";
+  const f = filtro.toLowerCase().trim();
+  items.forEach((it, i) => {
+    if (f && !it[0].toLowerCase().includes(f) && !it[1].toLowerCase().includes(f)) return;
+    let b = document.createElement("button");
+    b.className = "tool";
+    b.innerHTML = `<b>${i + 1}. ${it[0]}</b><small>${it[1]}</small>`;
+    b.onclick = () => openTool(i);
+    $("tools").appendChild(b);
+  });
+}
+renderMenu();
+
+function filtrar() { renderMenu($("search").value); }
+function home() { $("home").hidden = false; $("work").hidden = true; }
+
+function newMathChallenge() {
+  const ops = new Array("+", "-", "×");
+  mathOp = ops[Math.floor(Math.random() * ops.length)];
+  if (mathOp === "+") {
+    mathA = Math.floor(Math.random() * 50) + 1; mathB = Math.floor(Math.random() * 50) + 1; mathAns = mathA + mathB;
+  } else if (mathOp === "-") {
+    mathA = Math.floor(Math.random() * 50) + 20; mathB = Math.floor(Math.random() * mathA) + 1; mathAns = mathA - mathB;
+  } else {
+    mathA = Math.floor(Math.random() * 12) + 2; mathB = Math.floor(Math.random() * 12) + 2; mathAns = mathA * mathB;
+  }
+  $("math-prompt").textContent = `¿Cuánto es ${mathA} ${mathOp} ${mathB}? (Racha: ${mathScore})`;
+}
+
+function newSeqChallenge() {
+  const tipo = Math.floor(Math.random() * 4);
+  let seq = new Array();
+  if (tipo === 0) {
+    let start = Math.floor(Math.random() * 15) + 1, step = Math.floor(Math.random() * 9) + 2;
+    for (let i = 0; i < 4; i++) seq.push(start + i * step);
+    seqAns = start + 4 * step;
+  } else if (tipo === 1) {
+    let start = Math.floor(Math.random() * 4) + 1, mult = Math.floor(Math.random() * 2) + 2;
+    for (let i = 0; i < 4; i++) seq.push(start * (mult ** i));
+    seqAns = start * (mult ** 4);
+  } else if (tipo === 2) {
+    let offset = Math.floor(Math.random() * 5);
+    for (let i = 1; i <= 4; i++) seq.push((i + offset) ** 2);
+    seqAns = (5 + offset) ** 2;
+  } else {
+    let curr = Math.floor(Math.random() * 10) + 1;
+    for (let i = 1; i <= 4; i++) { seq.push(curr); curr += i; }
+    seqAns = curr;
+  }
+  $("seq-prompt").textContent = `Serie: ${seq.join(", ")}, ¿?  (Racha: ${seqStreak})`;
+  }
+  function playNim(take) {
+  if (nimStones <= 0) return;
+  nimStones -= take;
+  if (nimStones <= 0) {
+    $("nim-status").textContent = "🪨 Piedras restantes: 0";
+    $("result").textContent = "🎉 ¡GANASTE! Tomaste la última piedra y venciste a la IA.";
+    return;
+  }
+  let aiTake = nimStones % 4;
+  if (aiTake === 0) aiTake = Math.floor(Math.random() * Math.min(3, nimStones)) + 1;
+  nimStones -= aiTake;
+  if (nimStones <= 0) {
+    $("nim-status").textContent = "🪨 Piedras restantes: 0";
+    $("result").textContent = `🤖 La IA quitó ${aiTake} piedra(s) y tomó la última. ¡La IA gana! Presiona Reiniciar.`;
+  } else {
+    $("nim-status").textContent = `🪨 Piedras restantes: ${nimStones}`;
+    $("result").textContent = `Quitaste ${take}. La IA quitó ${aiTake}.\nQuedan ${nimStones} piedras. ¡Tu turno!`;
+  }
+}
+
+function resetNim() {
+  nimStones = Math.floor(Math.random() * 8) + 13;
+  $("nim-status").textContent = `🪨 Piedras restantes: ${nimStones}`;
+  $("result").textContent = `Nueva partida con ${nimStones} piedras. Quita 1, 2 o 3.`;
+}
+
+function playPPT(userChoice) {
+  const opts = new Array("🪨 Piedra", "📄 Papel", "✂️ Tijera");
+  const aiChoice = Math.floor(Math.random() * 3);
+  let msg = `Tú elegiste: ${opts[userChoice]}\nIA eligió: ${opts[aiChoice]}\n\n`;
+  if (userChoice === aiChoice) msg += "🤝 ¡EMPATE!";
+  else if ((userChoice === 0 && aiChoice === 2) || (userChoice === 1 && aiChoice === 0) || (userChoice === 2 && aiChoice === 1)) {
+    pptWins++; msg += "🎉 ¡GANASTE ESTA RONDA!";
+  } else {
+    pptLosses++; msg += "🤖 GANA LA IA.";
+  }
+  $("ppt-score").textContent = `Victorias: ${pptWins} | Derrotas: ${pptLosses}`;
+  $("result").textContent = msg;
+  }
+  function openTool(i) {
+  selected = i;
+  $("home").hidden = true;
+  $("work").hidden = false;
+  $("title").textContent = items[i][0];
+  $("result").textContent = "Aquí aparecerán los resultados.";
+  $("btn-run").hidden = false;
+  $("btn-run").textContent = (i === 9 || i === 13 || i === 23) ? "Comprobar respuesta" : "Calcular";
+
+  if (i === 12) { $("fields").innerHTML = `<label>Primer número entero positivo</label><input id="val" type="number" min="1" placeholder="Ej. 24"><label>Segundo número entero positivo</label><input id="val2" type="number" min="1" placeholder="Ej. 36">`; return; }
+  if (i === 15) { $("fields").innerHTML = `<label>Primer número (Ej. 220)</label><input id="val" type="number" min="1" placeholder="220"><label>Segundo número (Ej. 284)</label><input id="val2" type="number" min="1" placeholder="284">`; return; }
+  if (i === 19) { $("fields").innerHTML = `<label>Total de elementos (n, máx. 20)</label><input id="val" type="number" min="0" max="20" placeholder="Ej. 5"><label>Elementos a elegir (r, opcional para nCr)</label><input id="val2" type="number" min="0" max="20" placeholder="Ej. 2">`; return; }
+  if (i === 20) { $("fields").innerHTML = `<label>Coeficiente a (x²)</label><input id="val" type="number" step="any" placeholder="Ej. 1"><label>Coeficiente b (x)</label><input id="val2" type="number" step="any" placeholder="Ej. -5"><label>Término independiente c</label><input id="val3" type="number" step="any" placeholder="Ej. 6">`; return; }
+  if (i === 21) { $("fields").innerHTML = `<label>Escribe los números separados por comas:</label><input id="val" type="text" placeholder="Ej. 10, 8, 9, 10, 7, 10">`; return; }
+  if (i === 25) { $("fields").innerHTML = `<label>Cateto A</label><input id="val" type="number" step="any" min="0.0001" placeholder="Ej. 3"><label>Cateto B</label><input id="val2" type="number" step="any" min="0.0001" placeholder="Ej. 4">`; return; }
+  if (i === 27) { $("fields").innerHTML = `<label>Cantidad total</label><input id="val" type="number" step="any" placeholder="Ej. 200"><label>Porcentaje (%)</label><input id="val2" type="number" step="any" placeholder="Ej. 15">`; return; }
+  if (i === 28) { $("fields").innerHTML = `<label>Mensaje de texto</label><input id="val" type="text" placeholder="Ej. HOLA MUNDO"><label>Desplazamiento (1 a 25)</label><input id="val2" type="number" value="3" min="1" max="25">`; $("btn-run").textContent = "Encriptar / Desencriptar"; return; }
+  if (i === 13) { mathScore = 0; $("fields").innerHTML = `<label id="math-prompt" style="font-size:1.15rem; color:#1d4ed8;"></label><input id="val" type="number" placeholder="Escribe el resultado">`; newMathChallenge(); $("result").textContent = "¡Resuelve la operación de arriba!"; return; }
+  if (i === 23) { seqStreak = 0; $("fields").innerHTML = `<label id="seq-prompt" style="font-size:1.15rem; color:#1d4ed8;"></label><input id="val" type="number" placeholder="¿Qué número sigue?">`; newSeqChallenge(); $("result").textContent = "Descubre el patrón lógico y escribe el siguiente número."; return; }
+  if (i === 24) { $("btn-run").hidden = true; $("fields").innerHTML = `<div id="nim-status" style="font-size:1.25rem; font-weight:bold; color:#1d4ed8; margin-bottom:10px;"></div><div class="nim-btns"><button onclick="playNim(1)">Quitar 1</button><button onclick="playNim(2)">Quitar 2</button><button onclick="playNim(3)">Quitar 3</button></div><button class="action" style="background:#475569;" onclick="resetNim()">🔄 Reiniciar Partida</button>`; resetNim(); return; }
+  if (i === 29) { $("btn-run").hidden = true; pptWins = 0; pptLosses = 0; $("fields").innerHTML = `<div id="ppt-score" style="font-size:1.1rem; font-weight:bold; color:#1d4ed8; margin-bottom:10px;">Victorias: 0 | Derrotas: 0</div><div class="nim-btns"><button onclick="playPPT(0)">🪨 Piedra</button><button onclick="playPPT(1)">📄 Papel</button><button onclick="playPPT(2)">✂️ Tijera</button></div>`; $("result").textContent = "Elige una opción para jugar contra la IA."; return; }
+
+  const labels = {
+    0: "Número entero positivo", 1: "Número entero positivo", 2: "Número entero positivo",
+    3: "Cantidad de términos (máx. 500)", 4: "Cantidad de filas (máx. 20)", 5: "Límite (máx. 100000)",
+    6: "Número entero no negativo", 7: "Orden impar (3 a 15)", 8: "Cantidad de datos (2 a 100)",
+    9: "Tu intento (1 a 100)", 10: "Número inicial positivo", 11: "Número entero mayor a 1",
+    14: "Número de 4 dígitos (no todos iguales, ej. 3524)", 16: "Número entero positivo",
+    17: "Cantidad de términos (máx. 100)", 18: "Número de filas (máx. 20)",
+    22: "Número de discos (1 a 6 para ver pasos, hasta 30 para total)", 26: "Número entero (1 a 3999)"
+  };
+
+  $("fields").innerHTML = `<label>${labels[i]}</label><input id="val" type="number" min="0" placeholder="Escribe un valor" ${i === 9 ? 'max="100"' : ''}>`;
+  if (i === 9) { tries = 7; secret = Math.floor(Math.random() * 100) + 1; $("result").textContent = "Tienes 7 intentos. ¡Buena suerte!"; }
+}
+
+function num() {
+  let n = Number($("val").value);
+  if ($("val").value === "" || !Number.isSafeInteger(n)) throw Error("Ingresa un número entero válido.");
+  return n;
+}
+function positive() {
+  let n = num();
+  if (n < 1) throw Error("Ingresa un entero mayor que cero.");
+  return n;
+}
+function sumDivPropios(n) {
+  let s = 0;
+  for (let i = 1; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) { if (i < n) s += i; let j = n / i; if (j !== i && j < n) s += j; }
+  }
+  return s;
+  }
+  function run() {
+  try {
+    let n, out = "";
+    switch (selected) {
+      case 0:
+        n = positive();
+        {
+          let x = n, seen = new Set(), pasos = new Array(1).fill(n);
+          while (x !== 1 && !seen.has(x)) { seen.add(x); x = String(x).split("").reduce((s, d) => s + Number(d) ** 2, 0); pasos.push(x); }
+          out = (x === 1 ? `✅ ${n} es un número feliz.` : `❌ ${n} es un número infeliz.`) + `\nRecorrido: ${pasos.join(" → ")}`;
+        }
+        break;
+      case 1:
+        n = positive();
+        {
+          let ds = String(n), suma = ds.split("").reduce((s, d) => s + Number(d) ** ds.length, 0);
+          out = suma === n ? `✅ ${n} es un número narcisista.` : `❌ ${n} no es narcisista (la suma dio ${suma}).`;
+        }
+        break;
+      case 2:
+        n = positive();
+        {
+          let s = 0, div = new Array();
+          for (let i = 1; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) { if (i < n) { s += i; div.push(i); } let j = n / i; if (j !== i && j < n) { s += j; div.push(j); } }
+          }
+          out = `${n} es ${s === n ? "PERFECTO" : s > n ? "ABUNDANTE" : "DEFICIENTE"}.\nSuma de divisores propios: ${s}\nDivisores: ${div.sort((a, b) => a - b).join(", ") || "Ninguno"}`;
+        }
+        break;
+      case 3:
+        n = num(); if (n < 1 || n > 500) throw Error("Usa una cantidad entre 1 y 500.");
+        { let a = 0, b = 1, r = new Array(); for (let i = 0; i < n; i++) { r.push(a); let t = a + b; a = b; b = t; } out = r.join(", "); }
+        break;
+      case 4:
+        n = num(); if (n < 1 || n > 20) throw Error("Usa de 1 a 20 filas.");
+        {
+          let rows = new Array();
+          for (let i = 0; i < n; i++) {
+            let row = new Array(1).fill(1);
+            for (let j = 1; j < i; j++) row.push(rows[i - 1][j - 1] + rows[i - 1][j]);
+            if (i > 0) row.push(1);
+            rows.push(row);
+          }
+          out = rows.map(r => r.join("  ")).join("\n");
+        }
+        break;
+      case 5:
+        n = num(); if (n < 2 || n > 100000) throw Error("Usa un límite de 2 a 100000.");
+        {
+          let a = new Uint8Array(n + 1); a.fill(1); a[0] = a[1] = 0;
+          for (let p = 2; p * p <= n; p++) if (a[p]) for (let j = p * p; j <= n; j += p) a[j] = 0;
+          let primos = Array.from(a, (v, i) => v ? i : null).filter(v => v !== null);
+          out = `Total encontrados: ${primos.length}\n${primos.join(", ")}`;
+        }
+        break;
+      case 6:
+        n = num(); if (n < 0) throw Error("Usa un número no negativo.");
+        out = `Decimal: ${n}\nBinario: ${n.toString(2)}\nOctal: ${n.toString(8)}\nHexadecimal: ${n.toString(16).toUpperCase()}`;
+        break;
+      case 7:
+        n = num(); if (n < 3 || n > 15 || n % 2 === 0) throw Error("El orden debe ser impar, entre 3 y 15.");
+        {
+          let a = Array.from({ length: n }, () => Array(n).fill(0)), r = 0, c = Math.floor(n / 2);
+          for (let k = 1; k <= n * n; k++) {
+            a[r][c] = k;
+            let nr = (r - 1 + n) % n, nc = (c + 1) % n;
+            if (a[nr][nc]) r = (r + 1) % n; else { r = nr; c = nc; }
+          }
+          out = a.map(row => row.map(v => String(v).padStart(3)).join(" ")).join("\n") + `\n\nConstante mágica: ${n * (n * n + 1) / 2}`;
+        }
+        break;
+      case 8:
+        n = num(); if (n < 2 || n > 100) throw Error("Usa entre 2 y 100 datos.");
+        {
+          let a = Array.from({ length: n }, () => Math.floor(Math.random() * 100) + 1), original = a.slice(), passes = 0;
+          for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1 - i; j++) { passes++; if (a[j] > a[j + 1]) { let tmp = a[j]; a[j] = a[j + 1]; a[j + 1] = tmp; } }
+          out = `Original: ${original.join(", ")}\nOrdenado: ${a.join(", ")}\nComparaciones: ${passes}`;
+        }
+        break;
+      case 9:
+        n = num(); if (n < 1 || n > 100) throw Error("Elige un número entre 1 y 100.");
+        if (n === secret) { out = `🎉 ¡Ganaste! Era ${secret}.\nSe inició una nueva partida.`; secret = Math.floor(Math.random() * 100) + 1; tries = 7; }
+        else {
+          tries--; out = `${n < secret ? "⬆️ Muy bajo." : "⬇️ Muy alto."} Intentos restantes: ${tries}.`;
+          if (tries === 0) { out += `\n❌ Se acabaron los intentos. El número era ${secret}. Nueva partida iniciada.`; secret = Math.floor(Math.random() * 100) + 1; tries = 7; }
+        }
+        $("val").value = "";
+        break;
+        case 10:
+        n = positive();
+        {
+          let curr = n, seq = new Array(1).fill(curr), steps = 0;
+          while (curr !== 1 && steps < 500) { curr = curr % 2 === 0 ? curr / 2 : curr * 3 + 1; seq.push(curr); steps++; }
+          out = `Pasos hasta llegar a 1: ${steps}\nSecuencia: ${seq.join(" → ")}`;
+        }
+        break;
+      case 11:
+        n = num(); if (n < 2) throw Error("Ingresa un número mayor o igual a 2.");
+        {
+          let factores = new Array(), d = 2, temp = n;
+          while (temp >= 2) { if (temp % d === 0) { factores.push(d); temp /= d; } else d++; }
+          out = `${n} = ${factores.join(" × ")}`;
+        }
+        break;
+      case 12:
+        {
+          let a = Number($("val").value), b = Number($("val2").value);
+          if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || a < 1 || b < 1) throw Error("Ingresa dos enteros positivos válidos.");
+          let x = a, y = b; while (y !== 0) { let t = y; y = x % y; x = t; }
+          out = `Números: ${a} y ${b}\nMáximo Común Divisor (MCD): ${x}\nMínimo Común Múltiplo (MCM): ${(a * b) / x}`;
+        }
+        break;
+      case 13:
+        n = num();
+        if (n === mathAns) { mathScore++; out = `✅ ¡Correcto! ${mathA} ${mathOp} ${mathB} = ${mathAns}. Llevas ${mathScore} seguidas.`; $("val").value = ""; newMathChallenge(); }
+        else { out = `❌ Incorrecto. Tu racha de ${mathScore} volvió a 0. Inténtalo de nuevo.`; mathScore = 0; $("math-prompt").textContent = `¿Cuánto es ${mathA} ${mathOp} ${mathB}? (Racha: 0)`; }
+        break;
+      case 14:
+        n = num(); if (n < 1 || n > 9998) throw Error("Ingresa un número de hasta 4 dígitos.");
+        {
+          let curr = String(n).padStart(4, "0");
+          if (new Set(curr).size < 2) throw Error("Los 4 dígitos no pueden ser todos iguales.");
+          let pasos = new Array(), count = 0;
+          while (curr !== "6174" && count < 10) {
+            let desc = curr.split("").sort((a, b) => b - a).join(""), asc = curr.split("").sort((a, b) => a - b).join("");
+            let res = Number(desc) - Number(asc);
+            pasos.push(`${desc} - ${asc} = ${String(res).padStart(4, "0")}`);
+            curr = String(res).padStart(4, "0"); count++;
+          }
+          out = `✨ Llegaste a 6174 en ${count} paso(s):\n` + pasos.join("\n");
+        }
+        break;
+      case 15:
+        {
+          let a = Number($("val").value), b = Number($("val2").value);
+          if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || a < 1 || b < 1) throw Error("Ingresa dos enteros positivos.");
+          let sa = sumDivPropios(a), sb = sumDivPropios(b);
+          out = (sa === b && sb === a && a !== b ? `🤝 ¡SÍ! ${a} y ${b} son NÚMEROS AMIGOS.` : `❌ ${a} y ${b} NO son números amigos.`) + `\nSuma divisores propios de ${a}: ${sa}\nSuma divisores propios de ${b}: ${sb}`;
+        }
+        break;
+      case 16:
+        n = positive();
+        {
+          let str = String(n), capicua = str === str.split("").reverse().join("");
+          let sumaDig = str.split("").reduce((s, d) => s + Number(d), 0), harshad = n % sumaDig === 0;
+          out = `Número: ${n}\n🔄 ¿Es Capicúa?: ${capicua ? "SÍ" : "NO"}\n➗ Suma de dígitos: ${sumaDig}\n🌟 ¿Es Número de Harshad?: ${harshad ? `SÍ (${n} ÷ ${sumaDig} = ${n / sumaDig})` : "NO"}`;
+        }
+        break;
+      case 17:
+        n = num(); if (n < 1 || n > 100) throw Error("Usa una cantidad entre 1 y 100.");
+        { let p = new Array(3).fill(1); for (let i = 3; i < n; i++) p.push(p[i - 2] + p[i - 3]); out = `Primeros ${n} términos de Padovan:\n` + p.slice(0, n).join(", "); }
+        break;
+      case 18:
+        n = num(); if (n < 1 || n > 20) throw Error("Usa entre 1 y 20 filas.");
+        {
+          let tri = new Array(), floyd = new Array(), counter = 1;
+          for (let i = 1; i <= n; i++) {
+            tri.push((i * (i + 1)) / 2);
+            let fila = new Array(); for (let j = 0; j < i; j++) fila.push(counter++);
+            floyd.push(fila.join(" "));
+          }
+          out = `Números Triangulares:\n${tri.join(", ")}\n\nTriángulo de Floyd (${n} filas):\n${floyd.join("\n")}`;
+        }
+        break;
+      case 19:
+        n = num(); if (n < 0 || n > 20) throw Error("n debe estar entre 0 y 20.");
+        {
+          const fact = x => { let f = 1; for (let i = 2; i <= x; i++) f *= i; return f; };
+          out = `Factorial (${n}!): ${fact(n).toLocaleString()}`;
+          if ($("val2").value !== "") {
+            let r = Number($("val2").value);
+            if (!Number.isSafeInteger(r) || r < 0 || r > n) throw Error("r debe ser un entero entre 0 y n.");
+            out += `\nCombinaciones (${n}C${r}): ${(fact(n) / (fact(r) * fact(n - r))).toLocaleString()}`;
+          }
+        }
+        break;
+        case 20:
+        {
+          let a = Number($("val").value), b = Number($("val2").value), c = Number($("val3").value);
+          if ($("val").value === "" || $("val2").value === "" || $("val3").value === "" || isNaN(a) || isNaN(b) || isNaN(c)) throw Error("Completa los tres coeficientes.");
+          if (a === 0) throw Error("El coeficiente 'a' no puede ser 0.");
+          let disc = b * b - 4 * a * c;
+          out = `Ecuación: ${a}x² + (${b})x + (${c}) = 0\nDiscriminante (Δ): ${disc}\n`;
+          if (disc > 0) out += `✅ Dos soluciones reales:\nx₁ = ${Number(((-b + Math.sqrt(disc)) / (2 * a)).toFixed(4))}\nx₂ = ${Number(((-b - Math.sqrt(disc)) / (2 * a)).toFixed(4))}`;
+          else if (disc === 0) out += `✅ Una solución real doble:\nx = ${Number((-b / (2 * a)).toFixed(4))}`;
+          else out += `🌀 Dos soluciones complejas:\nx₁ = ${(-b / (2 * a)).toFixed(3)} + ${(Math.sqrt(-disc) / (2 * a)).toFixed(3)}i\nx₂ = ${(-b / (2 * a)).toFixed(3)} - ${(Math.sqrt(-disc) / (2 * a)).toFixed(3)}i`;
+        }
+        break;
+      case 21:
+        {
+          let raw = $("val").value.split(",").map(s => s.trim()).filter(s => s !== "").map(Number);
+          if (raw.length === 0 || raw.some(isNaN)) throw Error("Escribe números válidos separados por comas.");
+          let sorted = raw.slice().sort((a, b) => a - b);
+          let media = sorted.reduce((a, b) => a + b, 0) / sorted.length;
+          let mid = Math.floor(sorted.length / 2);
+          let mediana = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+          let freq = {}, maxF = 0, modas = new Array();
+          sorted.forEach(x => { freq[x] = (freq[x] || 0) + 1; if (freq[x] > maxF) maxF = freq[x]; });
+          for (let k in freq) if (freq[k] === maxF) modas.push(k);
+          out = `Ordenados: ${sorted.join(", ")}\n📊 Media: ${Number(media.toFixed(4))}\n📍 Mediana: ${mediana}\n🔥 Moda: ${maxF > 1 ? modas.join(", ") + ` (${maxF} veces)` : "Sin moda"}\n📏 Rango: ${sorted[sorted.length - 1] - sorted[0]}`;
+        }
+        break;
+      case 22:
+        n = num(); if (n < 1 || n > 30) throw Error("Usa entre 1 y 30 discos.");
+        {
+          out = `🗼 Movimientos mínimos para ${n} disco(s): ${((2 ** n) - 1).toLocaleString()}\n`;
+          if (n <= 6) {
+            let pasos = new Array();
+            const hanoi = (d, orig, dest, aux) => { if (d === 0) return; hanoi(d - 1, orig, aux, dest); pasos.push(`Mover disco ${d}: ${orig} → ${dest}`); hanoi(d - 1, aux, dest, orig); };
+            hanoi(n, "Torre A", "Torre C", "Torre B");
+            out += `\nPasos detallados:\n` + pasos.join("\n");
+          } else out += `\n(Pasos detallados disponibles hasta 6 discos).`;
+        }
+        break;
+      case 23:
+        n = num();
+        if (n === seqAns) { seqStreak++; out = `🎉 ¡Exacto! El número que seguía era ${seqAns}. Racha actual: ${seqStreak}.`; $("val").value = ""; newSeqChallenge(); }
+        else { out = `❌ No era ${n}. Tu racha de ${seqStreak} volvió a 0. ¡Sigue intentando!`; seqStreak = 0; $("seq-prompt").textContent = $("seq-prompt").textContent.replace(/\(Racha: \d+\)/, "(Racha: 0)"); }
+        break;
+      case 25:
+        {
+          let a = Number($("val").value), b = Number($("val2").value);
+          if ($("val").value === "" || $("val2").value === "" || isNaN(a) || isNaN(b) || a <= 0 || b <= 0) throw Error("Ingresa catetos positivos.");
+          let c = Math.hypot(a, b);
+          out = `📐 Triángulo Rectángulo:\nCateto a = ${a}\nCateto b = ${b}\nHipotenusa (c) = ${Number(c.toFixed(4))}\nÁrea = ${Number(((a * b) / 2).toFixed(4))}`;
+        }
+        break;
+      case 26:
+        n = num(); if (n < 1 || n > 3999) throw Error("Ingresa un número entre 1 y 3999.");
+        {
+          const vals = "1000,900,500,400,100,90,50,40,10,9,5,4,1".split(",").map(Number);
+          const syms = "M,CM,D,CD,C,XC,L,XL,X,IX,V,IV,I".split(",");
+          let rem = n, rom = "";
+          for (let i = 0; i < vals.length; i++) while (rem >= vals[i]) { rom += syms[i]; rem -= vals[i]; }
+          out = `🏛️ ${n} en números romanos es:\n${rom}`;
+        }
+        break;
+      case 27:
+        {
+          let cant = Number($("val").value), pct = Number($("val2").value);
+          if ($("val").value === "" || $("val2").value === "" || isNaN(cant) || isNaN(pct)) throw Error("Ingresa valores numéricos válidos.");
+          let parte = (cant * pct) / 100;
+          out = `💰 El ${pct}% de ${cant} es: ${Number(parte.toFixed(4))}\n📉 Con ${pct}% de descuento: ${Number((cant - parte).toFixed(4))}\n📈 Con ${pct}% de aumento: ${Number((cant + parte).toFixed(4))}`;
+        }
+        break;
+      case 28:
+        {
+          let txt = $("val").value, shift = Number($("val2").value);
+          if (!txt) throw Error("Escribe un mensaje para cifrar.");
+          if (!Number.isSafeInteger(shift) || shift < 1 || shift > 25) throw Error("El desplazamiento debe ser de 1 a 25.");
+          const cesar = (s, d) => s.replace(/[a-zA-Z]/g, ch => {
+            let base = ch <= 'Z' ? 65 : 97;
+            return String.fromCharCode(((ch.charCodeAt(0) - base + d + 26) % 26) + base);
+          });
+          out = `🔒 Mensaje Cifrado (+${shift}):\n${cesar(txt, shift)}\n\n🔓 Mensaje Descifrado (-${shift}):\n${cesar(txt, -shift)}`;
+        }
+        break;
+    }
+    $("result").textContent = out;
+  } catch (e) {
+    $("result").textContent = "⚠️ Error: " + e.message;
+  }
+}
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(() => {});</script>
+</body>
+</html>
+  
