@@ -11,11 +11,12 @@
   "id": "mega-suite-matematica",
   "description": "30 herramientas y juegos matemáticos interactivos",
   "lang": "es",
-  "categories": [
-    "books",
-    "education",
-    "entertainment",
-    "games",
-    "reference"
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
