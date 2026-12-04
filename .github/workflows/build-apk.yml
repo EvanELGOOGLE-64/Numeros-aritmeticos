@@ -23,7 +23,7 @@ jobs:
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/mipmap-xxxhdpi
 
-          # Copiar código Java y archivos web a assets
+          # Copiar código Java y archivos web
           cp MainActivity.java app/src/main/java/com/example/megasuite/MainActivity.java
           cp index.html app/src/main/assets/index.html
           cp *.js app/src/main/assets/ 2>/dev/null || true
@@ -35,9 +35,30 @@ jobs:
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
 
-          # Configurar AndroidManifest.xml con el icono de forma segura
-                    cp AndroidManifest.xml app/src/main/AndroidManifest.xml
-                    
+          # Generar AndroidManifest.xml válido automáticamente
+          SCHEMA_URL="http://android.com"
+          cat << EOF > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="${SCHEMA_URL}">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
+                  android:label="Mega Suite Matemática"
+                  android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
           # Crear app/build.gradle
           cat << 'EOF' > app/build.gradle
           plugins {
