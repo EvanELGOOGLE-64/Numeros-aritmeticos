@@ -35,8 +35,12 @@ jobs:
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
 
+          # Construir la URL de Android sin que el chat la recorte
+          P1="http://schemas.android"
+          P2=".com/apk/res/android"
+          SCHEMA_URL="${P1}${P2}"
+
           # Generar AndroidManifest.xml válido automáticamente
-          SCHEMA_URL="http://android.com"
           cat << EOF > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="${SCHEMA_URL}">
