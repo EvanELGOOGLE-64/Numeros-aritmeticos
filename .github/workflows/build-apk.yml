@@ -23,20 +23,22 @@ jobs:
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/mipmap-xxxhdpi
 
-          # Mover código y recursos web
+          # Copiar código Java y archivos web a assets
           cp MainActivity.java app/src/main/java/com/example/megasuite/MainActivity.java
           cp index.html app/src/main/assets/index.html
-          cp service-worker.js app/src/main/assets/service-worker.js 2>/dev/null || true
-          cp manifest.json app/src/main/assets/manifest.json 2>/dev/null || true
+          cp *.js app/src/main/assets/ 2>/dev/null || true
+          cp *.css app/src/main/assets/ 2>/dev/null || true
+          cp manifest.json app/src/main/assets/ 2>/dev/null || true
+          cp icon-*.png app/src/main/assets/ 2>/dev/null || true
 
-          # Copiar el icono 512x512
+          # Copiar el icono 512x512 de la app
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
 
-          # Configurar AndroidManifest.xml con el icono
-          sed 's/<application /<application android:icon="@mipmap\/ic_launcher" /' AndroidManifest.xml > app/src/main/AndroidManifest.xml
+          # Configurar AndroidManifest.xml con el icono de forma segura
+          perl -0777 -pe 's/<application\b/<application android:icon="\@mipmap\/ic_launcher"/' AndroidManifest.xml > app/src/main/AndroidManifest.xml
 
-          # Crear app/build.gradle necesario para compilar
+          # Crear app/build.gradle
           cat << 'EOF' > app/build.gradle
           plugins {
               id 'com.android.application'
@@ -75,4 +77,4 @@ jobs:
         with:
           name: MegaSuiteMatematica-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
+          
