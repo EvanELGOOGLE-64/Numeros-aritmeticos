@@ -1,6 +1,5 @@
 {
-  "background_color": "#ff0000",
-  "description": "Mega Suite Matemática: 30 herramientas, calculadoras, sucesiones, primos, geometría, cifrados y juegos matemáticos interactivos gratis.",
+  "background_color": "#0f172a",
   "dir": "ltr",
   "display": "standalone",
   "name": "Mega Suite Matemática",
@@ -8,13 +7,22 @@
   "scope": "/Numeros-aritmeticos/",
   "short_name": "Mega Suite Mat.",
   "start_url": "/Numeros-aritmeticos/",
-  "theme_color": "#000000",
+  "theme_color": "#1e3a8a",
   "id": "mega-suite-matematica",
+  "description": "30 herramientas y juegos matemáticos interactivos",
   "lang": "es",
-  "categories": [
-    "books &amp; reference",
-    "education",
-    "entertainment",
-    "reference"
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
