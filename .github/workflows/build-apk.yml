@@ -36,8 +36,8 @@ jobs:
           cp icon-512.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
 
           # Configurar AndroidManifest.xml con el icono de forma segura
-          perl -0777 -pe 's/<application\b/<application android:icon="\@mipmap\/ic_launcher"/' AndroidManifest.xml > app/src/main/AndroidManifest.xml
-
+                    cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+                    
           # Crear app/build.gradle
           cat << 'EOF' > app/build.gradle
           plugins {
